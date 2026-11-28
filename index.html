@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123435">
+  <title>Danish Cargo Ship Flows</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data/cargo.js"></script>
+  <script defer src="analysis.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="mast"><div class="shell"><strong>MARITIME DATA LAB</strong><a href="https://github.com/Ehsan-Ch/danish-cargo-ship-flows">GitHub ↗</a></div></header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="source-tag"><span></span> STATISTICS DENMARK · SKIB47</div>
+      <h1 id="title">Danish Cargo Ship Flows</h1>
+      <p>Explore cargo handled by major Danish ports by vessel flag and traffic direction. Compare two years to see which goods drove the change.</p>
+    </section>
+    <form class="filters" aria-label="Comparison settings">
+      <label>Traffic direction<select id="flow"></select></label>
+      <label>Base year<select id="base"></select></label>
+      <label>Comparison year<select id="target"></select></label>
+      <button type="button" id="download">Download CSV ↓</button>
+    </form>
+    <section aria-label="Comparison summary" class="metrics" aria-live="polite">
+      <article><h2>Comparison-year cargo</h2><strong id="total"></strong><p id="total-context"></p></article>
+      <article><h2>Change from base year</h2><strong id="change"></strong><p id="change-context"></p></article>
+      <article><h2>Foreign-flag share</h2><strong id="share"></strong><p>Share of cargo weight</p></article>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><h2>Cargo handled by vessel flag</h2><p>Annual throughput in million tonnes</p></div>
+      <div class="legend"><span><i class="dk"></i>Danish flag</span><span><i class="foreign"></i>Foreign flag</span></div></div>
+      <div class="chart"><div id="scale" aria-hidden="true"></div><div class="trend" id="trend" aria-hidden="true"></div></div>
+      <details><summary>View annual figures</summary><div class="table-wrap"><table><caption>Million tonnes</caption><thead><tr><th scope="col">Year</th><th scope="col">Danish flag</th><th scope="col">Foreign flag</th><th scope="col">Total</th></tr></thead><tbody id="annual"></tbody></table></div></details>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><h2>What changed by cargo type</h2><p>Ranked by absolute contribution to the change. Values in million tonnes.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Cargo type</th><th scope="col" id="before-head">Base</th><th scope="col" id="after-head">Comparison</th><th scope="col">Change</th></tr></thead><tbody id="breakdown"></tbody></table></div>
+      <p class="note" id="rounding"></p>
+    </section>
+    <footer><p>Source totals are for cargo ships in major Danish ports. Vessel flag describes registration. Domestic cargo can be recorded at both loading and unloading ports. The series measures cargo weight handled and contains no individual voyages.</p><a href="https://m.statbank.dk/TableInfo/SKIB47?lang=1">Statistics Denmark · Statbank SKIB47 ↗</a></footer>
+  </main>
+</body>
+</html>
